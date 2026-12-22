@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}联系我们{% endblock %}
+{% block body %}
+<div class="wrap section narrow">
+  <h1>联系我们</h1>
+  <p class="lead">定制咨询、合作洽谈，或只是想聊聊木头，都欢迎。</p>
+  <form class="form" method="post">
+    <label>你的称呼
+      <input type="text" name="name" required maxlength="30" placeholder="怎么称呼你？">
+    </label>
+    <label>联系方式
+      <input type="text" name="contact" required maxlength="60" placeholder="手机号 / 微信号 / 邮箱">
+    </label>
+    <label>想说的话
+      <textarea name="content" rows="5" required maxlength="1000" placeholder="想要什么样的家具？家里是什么风格？"></textarea>
+    </label>
+    <button class="btn" type="submit">提交留言</button>
+  </form>
+  <p class="muted" style="margin-top:16px">提交后可在管理后台「客户留言」中查看（演示流程）。</p>
+</div>
+{% endblock %}
