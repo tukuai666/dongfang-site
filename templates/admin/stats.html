@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}访问统计{% endblock %}
+{% block body %}
+<div class="wrap section">
+  <h1>访问统计</h1>
+  <p><a class="chip" href="{{ url_for('admin_products') }}">← 返回产品管理</a></p>
+  <div class="stat-cards">
+    <div class="stat-card"><p class="stat-num">{{ total }}</p><p class="muted">累计访问量</p></div>
+    <div class="stat-card"><p class="stat-num">{{ today }}</p><p class="muted">今日访问</p></div>
+  </div>
+
+  <h2>近 7 天访问趋势</h2>
+  <div class="chart">
+    {% for d in daily %}
+    <div class="chart-col">
+      <div class="chart-bar" style="height: {{ (d['c'] * 160 / max_daily) | round }}px" title="{{ d['c'] }} 次"></div>
+      <span class="muted small-text">{{ d['d'][5:] }}</span>
+      <span class="small-text">{{ d['c'] }}</span>
+    </div>
+    {% else %}
+    <p class="muted">暂无数据</p>
+    {% endfor %}
+  </div>
+
+  <h2>热门页面 TOP</h2>
+  <table class="table">
+    <thead><tr><th>页面</th><th>访问次数</th></tr></thead>
+    <tbody>
+      {% for t in top_pages %}
+      <tr><td>{{ t['path'] }}</td><td>{{ t['c'] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="muted">优化建议示例：访问量高但跳出率高的页面，应优先优化首屏加载速度与 CTA 位置。</p>
+</div>
+{% endblock %}
