@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}全部产品{% endblock %}
+{% block desc %}东方木品家居全部产品：客厅、卧室、餐厅、书房实木家具，黑胡桃木与白蜡木匠心之作。{% endblock %}
+{% block body %}
+<div class="wrap section">
+  <h1>全部产品</h1>
+  <form class="filter-bar" method="get" action="{{ url_for('products') }}">
+    <a class="chip {{ 'active' if not category }}" href="{{ url_for('products') }}">全部</a>
+    {% for c in categories %}
+    <a class="chip {{ 'active' if category==c }}" href="{{ url_for('products', category=c) }}">{{ c }}</a>
+    {% endfor %}
+    <input type="search" name="q" value="{{ keyword }}" placeholder="搜索产品…" aria-label="搜索产品">
+    <button class="btn small" type="submit">搜索</button>
+  </form>
+  <p class="muted">共 {{ items | length }} 件产品{% if category %} · 分类：{{ category }}{% endif %}{% if keyword %} · 关键词：{{ keyword }}{% endif %}</p>
+  <div class="grid">
+    {% for p in items %}
+    <a class="card" href="{{ url_for('product_detail', pid=p['id']) }}">
+      <div class="card-img"><img src="{{ url_for('static', filename='img/' ~ p['image']) }}" alt="{{ p['name'] }}" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">{{ p['category'] }}</span>
+        <h3>{{ p['name'] }}</h3>
+        <p class="muted">{{ p['summary'] }}</p>
+        <p class="price">¥ {{ '%.0f' | format(p['price']) }}</p>
+      </div>
+    </a>
+    {% else %}
+    <p class="muted">没有找到匹配的产品，换个关键词试试？</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
