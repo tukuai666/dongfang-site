@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}客户留言{% endblock %}
+{% block body %}
+<div class="wrap section narrow">
+  <h1>客户留言</h1>
+  <p><a class="chip" href="{{ url_for('admin_products') }}">← 返回产品管理</a></p>
+  {% for m in msgs %}
+  <div class="msg-card">
+    <p><strong>{{ m['name'] }}</strong> <span class="muted">{{ m['contact'] }}</span></p>
+    <p>{{ m['content'] }}</p>
+    <p class="muted small-text">{{ m['created_at'][:16].replace('T',' ') }}</p>
+  </div>
+  {% else %}
+  <p class="muted">还没有留言。</p>
+  {% endfor %}
+</div>
+{% endblock %}
