@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">原创实木家具品牌</p>
+    <h1>把森林的呼吸，<br>安放进你的家。</h1>
+    <p class="hero-sub">以明式美学为骨，以现代生活为韵。<br>每一件家具，都值得传代。</p>
+    <div class="hero-cta">
+      <a class="btn" href="{{ url_for('products') }}">浏览全部产品</a>
+      <a class="btn ghost" href="{{ url_for('about') }}">了解品牌</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>主推系列</h2>
+    <a class="more" href="{{ url_for('products') }}">查看全部 →</a>
+  </div>
+  <div class="grid">
+    {% for p in featured %}
+    <a class="card" href="{{ url_for('product_detail', pid=p['id']) }}">
+      <div class="card-img"><img src="{{ url_for('static', filename='img/' ~ p['image']) }}" alt="{{ p['name'] }}" loading="lazy"></div>
+      <div class="card-body">
+        <span class="tag">{{ p['category'] }}</span>
+        <h3>{{ p['name'] }}</h3>
+        <p class="muted">{{ p['summary'] }}</p>
+        <p class="price">¥ {{ '%.0f' | format(p['price']) }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap section values-grid">
+    <div><h3>真材实料</h3><p class="muted">FAS 级北美黑胡桃木与白蜡木，拒绝贴皮与密度板。</p></div>
+    <div><h3>榫卯为骨</h3><p class="muted">传承明式榫卯结构，不用一颗钉子的稳固。</p></div>
+    <div><h3>木蜡油涂装</h3><p class="muted">食品级木蜡油，保留木材毛孔，会呼吸的家具。</p></div>
+    <div><h3>十年质保</h3><p class="muted">结构问题十年包修，让家具陪你更久。</p></div>
+  </div>
+</section>
+
+<section class="wrap section cta-band">
+  <h2>找不到合适的尺寸？</h2>
+  <p class="muted">支持全屋定制，告诉我们你的想法。</p>
+  <a class="btn" href="{{ url_for('contact') }}">预约定制咨询</a>
+</section>
+{% endblock %}
