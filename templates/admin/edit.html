@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑产品' if p else '新增产品' }}{% endblock %}
+{% block body %}
+<div class="wrap section narrow">
+  <h1>{{ '编辑产品' if p else '新增产品' }}</h1>
+  <form class="form" method="post">
+    <label>名称 <input type="text" name="name" value="{{ p['name'] if p else '' }}" required></label>
+    <label>分类
+      <select name="category">
+        {% for c in categories %}
+        <option value="{{ c }}" {{ 'selected' if p and p['category']==c }}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>价格（元） <input type="number" name="price" step="1" min="0" value="{{ p['price'] if p else 0 }}"></label>
+    <label>一句话卖点 <input type="text" name="summary" value="{{ p['summary'] if p else '' }}" maxlength="80"></label>
+    <label>详细描述 <textarea name="description" rows="4" maxlength="1000">{{ p['description'] if p else '' }}</textarea></label>
+    <label>材质 <input type="text" name="material" value="{{ p['material'] if p else '' }}"></label>
+    <label>尺寸 <input type="text" name="dimensions" value="{{ p['dimensions'] if p else '' }}"></label>
+    <label>图片（static/img 下的文件名）
+      <input type="text" name="image" value="{{ p['image'] if p else 'table.svg' }}">
+    </label>
+    <label class="checkbox"><input type="checkbox" name="featured" {{ 'checked' if p and p['featured'] }}> 设为主推（显示在首页）</label>
+    <button class="btn" type="submit">保存</button>
+    <a class="btn ghost" href="{{ url_for('admin_products') }}">返回</a>
+  </form>
+</div>
+{% endblock %}
