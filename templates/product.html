@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ p['name'] }}{% endblock %}
+{% block desc %}{{ p['summary'] }}。{{ p['name'] }}，{{ p['category'] }}实木家具，材质：{{ p['material'] }}。{% endblock %}
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ p['name'] | tojson }},
+  "description": {{ p['summary'] | tojson }},
+  "material": {{ p['material'] | tojson }},
+  "brand": { "@type": "Brand", "name": "东方木品家居" },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "CNY",
+    "price": "{{ p['price'] }}",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+{% endblock %}
+{% block body %}
+<div class="wrap section">
+  <nav class="breadcrumb muted" aria-label="面包屑">
+    <a href="{{ url_for('index') }}">首页</a> /
+    <a href="{{ url_for('products', category=p['category']) }}">{{ p['category'] }}</a> /
+    {{ p['name'] }}
+  </nav>
+  <div class="detail">
+    <div class="detail-img">
+      <img src="{{ url_for('static', filename='img/' ~ p['image']) }}" alt="{{ p['name'] }}">
+    </div>
+    <div class="detail-info">
+      <span class="tag">{{ p['category'] }}</span>
+      <h1>{{ p['name'] }}</h1>
+      <p class="lead">{{ p['summary'] }}</p>
+      <p class="price big">¥ {{ '%.0f' | format(p['price']) }}</p>
+      <p class="muted">{{ p['description'] }}</p>
+      <dl class="specs">
+        <div><dt>材质</dt><dd>{{ p['material'] }}</dd></div>
+        <div><dt>尺寸</dt><dd>{{ p['dimensions'] }}</dd></div>
+        <div><dt>涂装</dt><dd>食品级木蜡油</dd></div>
+        <div><dt>质保</dt><dd>结构十年质保</dd></div>
+      </dl>
+      <a class="btn" href="{{ url_for('contact') }}">咨询 / 定制</a>
+    </div>
+  </div>
+
+  {% if related %}
+  <div class="section-head"><h2>同空间搭配</h2></div>
+  <div class="grid three">
+    {% for r in related %}
+    <a class="card" href="{{ url_for('product_detail', pid=r['id']) }}">
+      <div class="card-img"><img src="{{ url_for('static', filename='img/' ~ r['image']) }}" alt="{{ r['name'] }}" loading="lazy"></div>
+      <div class="card-body"><h3>{{ r['name'] }}</h3><p class="price">¥ {{ '%.0f' | format(r['price']) }}</p></div>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
